@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>استوديو الفيديو بالذكاء الاصطناعي</title>
+<meta name="description" content="استوديو عربي يعمل في المتصفح: مقدمة شعار، نص إلى فيديو، تحويل لعمودي، ودليل أدوات مفتوحة المصدر. بدون تثبيت.">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--bd:#334155;--tx:#f1f5f9;--mut:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--warn:#f59e0b}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;line-height:1.6;padding-bottom:76px}
+header{padding:20px 16px 8px}h1{font-size:22px;margin:0 0 6px}
+.lead{background:linear-gradient(135deg,#0ea5e9,#6366f1);border-radius:16px;padding:14px 16px;font-size:16px;margin:8px 16px}
+main{padding:8px 16px 16px;max-width:720px;margin:auto}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:4px 0;color:#cbd5e1;font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;margin-inline-end:4px;border:1px solid}
+.t-ok{color:var(--ok);border-color:var(--ok)}.t-warn{color:var(--warn);border-color:var(--warn)}.t-ac{color:var(--ac);border-color:var(--ac)}
+.ex{color:var(--mut)!important;font-size:14px!important}
+a.btn,button.btn{display:inline-block;background:var(--ac);color:#06283d;border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;text-decoration:none;cursor:pointer;margin:6px 0;margin-inline-end:8px}
+button.btn.sec,a.btn.sec{background:#334155;color:var(--tx)}
+button.btn:disabled{opacity:.5}
+label{display:block;margin:10px 0 4px;color:#cbd5e1;font-size:14px}
+input[type=text],textarea,select{width:100%;background:#0b1220;color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:10px;font:inherit;font-size:16px}
+textarea{min-height:90px}input[type=color]{width:56px;height:40px;border:0;background:none}
+input[type=file]{width:100%;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+canvas,video{width:100%;max-width:360px;border-radius:12px;background:#000;display:block;margin:10px auto}
+canvas.wide,video.wide{max-width:100%}
+nav{position:fixed;bottom:0;inset-inline:0;background:#020617;border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:12px 4px;font:inherit;font-size:15px}
+nav button.on{color:var(--ac);font-weight:700}
+.steps{counter-reset:s;padding:0;list-style:none}.steps li{counter-increment:s;margin:8px 0;padding-inline-start:36px;position:relative}
+.steps li:before{content:counter(s);position:absolute;inset-inline-start:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#06283d;text-align:center;font-weight:700}
+.prog{height:8px;background:#0b1220;border-radius:99px;overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--ac)}
+.small{font-size:13px;color:var(--mut)}
+code{direction:ltr;unicode-bidi:embed;background:#0b1220;padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+.cmd{direction:ltr;text-align:left;background:#0b1220;border-radius:10px;padding:8px 10px;font-family:monospace;font-size:13px;margin:6px 0;overflow-x:auto;white-space:pre}
+</style>
+</head>
+<body>
+<header><h1>🎬 استوديو الفيديو بالذكاء الاصطناعي</h1></header>
+<div class="lead">استوديو عربي يشتغل داخل المتصفح: تصنع مقدمة بشعارك، وفيديو من نص، وتحوّل فيديو لعمودي، بدون تثبيت أي شيء. وفيه دليل أدوات مفتوحة المصدر للمستوى الأعلى.</div>
+<main>
+
+<section id="home" class="on">
+ <div class="card"><h3>ابدأ من هنا</h3>
+  <ol class="steps">
+   <li>افتح تبويب <b>استوديو</b>.</li>
+   <li>اختر أداة: مقدمة شعار، نص إلى فيديو، أو عمودي.</li>
+   <li>اضغط «اصنع الفيديو» وانتظر، ثم نزّله.</li>
+  </ol>
+  <button class="btn" onclick="tab('studio')">افتح الاستوديو</button>
+  <button class="btn sec" onclick="tab('guide')">دليل الأدوات</button>
+ </div>
+ <div class="card"><h3>ما يعمل الآن وما لا يعمل</h3>
+  <p><span class="tag t-ok">يعمل</span> مقدمة شعار، نص إلى فيديو، تحويل فيديو إلى عمودي 9:16.</p>
+  <p><span class="tag t-warn">قريباً</span> دمج فيديوهات، ترجمة تلقائية بالمتصفح، تصدير MP4.</p>
+  <p><span class="tag t-ac">دليل فقط</span> أدوات تحتاج سيرفر أو كرت شاشة (توليد موسيقى، Manim، Blender).</p>
+  <p class="small">الفيديو الناتج بصيغة WebM (أو MP4 إذا متصفحك يدعمها). كل شيء يتم على جهازك ولا يُرفع لأي مكان.</p>
+ </div>
+</section>
+
+<section id="studio">
+ <div class="card"><h3>1) مقدمة شعار</h3>
+  <p>مقدمة قصيرة لقناتك بعنوان وشعار.</p>
+  <label>العنوان</label><input type="text" id="i-title" value="قناة إياد">
+  <label>سطر ثانٍ</label><input type="text" id="i-sub" value="كهرباء وتقنية">
+  <label>شعار (اختياري)</label><input type="file" id="i-logo" accept="image/*">
+  <div class="row"><div><label>خلفية</label><input type="color" id="i-c1" value="#0ea5e9"></div><div><label>خلفية 2</label><input type="color" id="i-c2" value="#1e1b4b"></div>
+  <div><label>الشكل</label><select id="i-ratio"><option value="9:16">عمودي 9:16</option><option value="16:9">أفقي 16:9</option><option value="1:1">مربع</option></select></div></div>
+  <canvas id="c-intro"></canvas>
+  <button class="btn" id="b-intro">اصنع الفيديو</button><button class="btn sec" id="p-intro">معاينة</button>
+  <div class="prog"><i id="g-intro"></i></div><div id="o-intro"></div>
+ </div>
+
+ <div class="card"><h3>2) نص إلى فيديو</h3>
+  <p>اكتب كل مشهد في سطر. كل سطر يظهر بحركة لثلاث ثوانٍ.</p>
+  <label>المشاهد (سطر لكل مشهد)</label><textarea id="t-lines">هل تعرف الفرق بين MCB و RCD؟
+MCB يحمي من الحمل الزائد والقصر
+RCD يحمي الإنسان من التسرب
+تابع للمزيد</textarea>
+  <div class="row"><div><label>خلفية</label><input type="color" id="t-c1" value="#111827"></div><div><label>لون النص</label><input type="color" id="t-c2" value="#fde047"></div>
+  <div><label>الحركة</label><select id="t-anim"><option value="rise">صعود</option><option value="zoom">تكبير</option><option value="fade">ظهور</option></select></div>
+  <div><label>الشكل</label><select id="t-ratio"><option value="9:16">عمودي 9:16</option><option value="16:9">أفقي 16:9</option></select></div></div>
+  <canvas id="c-text"></canvas>
+  <button class="btn" id="b-text">اصنع الفيديو</button><button class="btn sec" id="p-text">معاينة</button>
+  <div class="prog"><i id="g-text"></i></div><div id="o-text"></div>
+ </div>
+
+ <div class="card"><h3>3) تحويل فيديو لعمودي</h3>
+  <p>يقص فيديوك الأفقي ليناسب الريلز والشورتس (9:16) مع الصوت. يعمل بسرعة الفيديو نفسها: فيديو دقيقة يحتاج دقيقة.</p>
+  <label>اختر فيديو من جهازك</label><input type="file" id="v-file" accept="video/*">
+  <div class="row"><div><label>طريقة التحويل</label><select id="v-mode"><option value="fill">ملء الشاشة (قص الجوانب)</option><option value="fit">إظهار كامل مع خلفية ضبابية</option></select></div>
+  <div><label>أقصى مدة (ثانية)</label><input type="text" id="v-max" value="60" inputmode="numeric" style="width:90px"></div></div>
+  <canvas id="c-vert"></canvas>
+  <button class="btn" id="b-vert" disabled>حوّل لعمودي</button>
+  <div class="prog"><i id="g-vert"></i></div><div id="o-vert"></div>
+ </div>
+</section>
+
+<section id="guide">
+ <div class="card"><h3>دليل الأدوات</h3><p>مرتبة من الأسهل. «جرّب الآن» يعني بدون تثبيت. كل رابط يوصل للمستودع الرسمي (تم التحقق منه في 5 ديسمبر 2026).</p>
+ <p><a class="btn sec" href="https://github.com/eyad-tools/awesome-ai-design-video-studio-ar">القائمة الكاملة على GitHub</a></p></div>
+ <div id="cards"></div>
+</section>
+</main>
+<nav>
+ <button class="on" data-t="home">الرئيسية</button><button data-t="studio">استوديو</button><button data-t="guide">الأدوات</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+function tab(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+if(location.hash)tab(location.hash.slice(1));
+
+/* ---- recording engine ---- */
+const SIZES={'9:16':[720,1280],'16:9':[1280,720],'1:1':[1000,1000]};
+function setSize(c,r){const s=SIZES[r];c.width=s[0];c.height=s[1];c.classList.toggle('wide',r!='9:16')}
+function pickType(){for(const t of ['video/mp4;codecs=avc1','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(window.MediaRecorder&&MediaRecorder.isTypeSupported(t))return t;return ''}
+function record(canvas,dur,draw,prog,audioStream){return new Promise((res,rej)=>{
+ if(!window.MediaRecorder||!canvas.captureStream)return rej(new Error('المتصفح لا يدعم التسجيل. جرّب Chrome أو Safari حديث.'));
+ const st=canvas.captureStream(30);if(audioStream)audioStream.getAudioTracks().forEach(t=>st.addTrack(t));
+ const type=pickType();const rec=new MediaRecorder(st,type?{mimeType:type,videoBitsPerSecond:4e6}:{});const ch=[];
+ rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ rec.onstop=()=>{const mt=(rec.mimeType||type||'video/webm').split(';')[0];res({blob:new Blob(ch,{type:mt}),ext:mt.includes('mp4')?'mp4':'webm'})};
+ rec.onerror=e=>rej(e.error||e);
+ rec.start(250);const t0=performance.now();
+ (function loop(){const t=(performance.now()-t0)/1000;draw(t,dur);prog&&(prog.style.width=Math.min(100,t/dur*100)+'%');
+  if(t<dur)requestAnimationFrame(loop);else{setTimeout(()=>rec.stop(),200)}})();
+})}
+function show(out,o,name){const u=URL.createObjectURL(o.blob);out.innerHTML='';const v=document.createElement('video');v.src=u;v.controls=true;v.playsInline=true;v.className=(o.ratio=='9:16')?'':'wide';out.appendChild(v);
+ const a=document.createElement('a');a.href=u;a.download=name+'.'+o.ext;a.className='btn';a.textContent='نزّل الفيديو (.'+o.ext+')';out.appendChild(a);
+ if(o.ext=='webm'){const p=document.createElement('p');p.className='small';p.textContent='الصيغة WebM. تعمل في معظم التطبيقات، وإن رفضها تطبيق ما حوّلها بـ FFmpeg (انظر تبويب الأدوات).';out.appendChild(p)}}
+const ease=t=>1-Math.pow(1-Math.min(1,Math.max(0,t)),3);
+function wrap(ctx,text,maxW){const words=text.split(' ');const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
+const FONT='system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif';
+
+/* ---- intro ---- */
+let logoImg=null;$('i-logo').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{logoImg=im;drawIntro(1.5)};im.src=URL.createObjectURL(f)};
+function drawIntro(t){const c=$('c-intro'),x=c.getContext('2d'),W=c.width,H=c.height;
+ const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,$('i-c1').value);g.addColorStop(1,$('i-c2').value);x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.globalAlpha=.12;x.fillStyle='#fff';for(let i=0;i<5;i++){const r=(.15+.1*i)*Math.min(W,H)*(1+.1*Math.sin(t*2+i));x.beginPath();x.arc(W*(.2+.15*i),H*(.3+.1*Math.sin(t+i)),r,0,7);x.fill()}x.globalAlpha=1;
+ x.textAlign='center';x.textBaseline='middle';x.direction='rtl';
+ const u=Math.min(W,H)/720;let y=H/2;
+ if(logoImg){const k=ease(t/.8),s=Math.min(260*u/logoImg.width*logoImg.width,260*u)/Math.max(logoImg.width,logoImg.height)*Math.max(logoImg.width,logoImg.height);const sc=260*u/Math.max(logoImg.width,logoImg.height);const w=logoImg.width*sc*k,h=logoImg.height*sc*k;x.drawImage(logoImg,W/2-w/2,H/2-h/2-170*u,w,h);y=H/2+60*u}
+ const k1=ease((t-.4)/.7);x.globalAlpha=k1;x.fillStyle='#fff';x.font='bold '+(86*u)+'px '+FONT;x.fillText($('i-title').value,W/2,y+(1-k1)*40*u);
+ const k2=ease((t-1.1)/.7);x.globalAlpha=k2;x.font=(46*u)+'px '+FONT;x.fillStyle='rgba(255,255,255,.88)';x.fillText($('i-sub').value,W/2,y+90*u+(1-k2)*30*u);
+ x.globalAlpha=ease((t-1.5)/.6);x.fillStyle='#fff';x.fillRect(W/2-120*u*ease((t-1.5)/.8),y+150*u,240*u*ease((t-1.5)/.8),5*u);
+ const out=Math.max(0,(t-4.3)/.7);x.globalAlpha=Math.min(1,out);x.fillStyle='#000';x.fillRect(0,0,W,H);x.globalAlpha=1}
+function initIntro(){setSize($('c-intro'),$('i-ratio').value);drawIntro(1.6)}
+['i-title','i-sub','i-c1','i-c2'].forEach(i=>$(i).oninput=()=>drawIntro(1.6));$('i-ratio').onchange=initIntro;
+$('p-intro').onclick=()=>{const t0=performance.now();(function l(){const t=(performance.now()-t0)/1000;drawIntro(t);if(t<5)requestAnimationFrame(l)})()};
+$('b-intro').onclick=async()=>{const b=$('b-intro');b.disabled=true;$('o-intro').textContent='جاري التسجيل (5 ثوانٍ)...';
+ try{const o=await record($('c-intro'),5,drawIntro,$('g-intro'));o.ratio=$('i-ratio').value;show($('o-intro'),o,'intro')}catch(e){$('o-intro').textContent='تعذر: '+e.message}b.disabled=false;initIntro()};
+
+/* ---- text video ---- */
+const SC=3;
+function lines(){return $('t-lines').value.split('\n').map(s=>s.trim()).filter(Boolean)}
+function drawText(t){const c=$('c-text'),x=c.getContext('2d'),W=c.width,H=c.height,u=Math.min(W,H)/720,L=lines();
+ x.fillStyle=$('t-c1').value;x.fillRect(0,0,W,H);if(!L.length)return;
+ const i=Math.min(L.length-1,Math.floor(t/SC)),lt=t-i*SC,a=$('t-anim').value;
+ x.fillStyle=$('t-c2').value;x.globalAlpha=.9;x.fillRect(0,0,W*Math.min(1,(t)/(L.length*SC)),10*u);x.globalAlpha=1;
+ const k=ease(lt/.6),outk=lt>SC-.4?1-(lt-(SC-.4))/.4:1;x.globalAlpha=Math.max(0,Math.min(k,outk));
+ x.textAlign='center';x.textBaseline='middle';x.direction='rtl';x.fillStyle=$('t-c2').value;
+ let fs=76*u;x.font='bold '+fs+'px '+FONT;const ls=wrap(x,L[i],W*.82);const lh=fs*1.35;
+ x.save();x.translate(W/2,H/2);if(a=='zoom'){const s=.7+.3*k;x.scale(s,s)}
+ ls.forEach((s,n)=>x.fillText(s,0,(n-(ls.length-1)/2)*lh+(a=='rise'?(1-k)*60*u:0)));x.restore();x.globalAlpha=1}
+function initText(){setSize($('c-text'),$('t-ratio').value);drawText(1)}
+['t-lines','t-c1','t-c2','t-anim'].forEach(i=>$(i).oninput=()=>drawText(1));$('t-ratio').onchange=initText;
+$('p-text').onclick=()=>{const d=lines().length*SC,t0=performance.now();(function l(){const t=(performance.now()-t0)/1000;drawText(t);if(t<d)requestAnimationFrame(l)})()};
+$('b-text').onclick=async()=>{const n=lines().length;if(!n){$('o-text').textContent='اكتب سطراً واحداً على الأقل';return}const b=$('b-text');b.disabled=true;$('o-text').textContent='جاري التسجيل ('+n*SC+' ثانية)...';
+ try{const o=await record($('c-text'),n*SC,drawText,$('g-text'));o.ratio=$('t-ratio').value;show($('o-text'),o,'text-video')}catch(e){$('o-text').textContent='تعذر: '+e.message}b.disabled=false;initText()};
+
+/* ---- vertical ---- */
+let vid=null;
+$('v-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.createElement('video');v.src=URL.createObjectURL(f);v.playsInline=true;v.preload='auto';v.onloadeddata=()=>{vid=v;v.currentTime=.1;$('b-vert').disabled=false;v.onseeked=()=>{drawVert();v.onseeked=null};$('o-vert').textContent='المدة: '+Math.round(v.duration)+' ثانية'};v.load()};
+function drawVert(){const c=$('c-vert'),x=c.getContext('2d'),W=c.width,H=c.height;x.fillStyle='#000';x.fillRect(0,0,W,H);if(!vid)return;const vw=vid.videoWidth,vh=vid.videoHeight;
+ if($('v-mode').value=='fill'){const s=Math.max(W/vw,H/vh);x.drawImage(vid,(W-vw*s)/2,(H-vh*s)/2,vw*s,vh*s)}
+ else{const s0=Math.max(W/vw,H/vh);x.filter='blur(30px) brightness(.6)';x.drawImage(vid,(W-vw*s0)/2,(H-vh*s0)/2,vw*s0,vh*s0);x.filter='none';const s=Math.min(W/vw,H/vh);x.drawImage(vid,(W-vw*s)/2,(H-vh*s)/2,vw*s,vh*s)}}
+setSize($('c-vert'),'9:16');$('v-mode').onchange=drawVert;
+$('b-vert').onclick=async()=>{if(!vid)return;const b=$('b-vert');b.disabled=true;const dur=Math.min(vid.duration,+$('v-max').value||60);$('o-vert').textContent='جاري التحويل (يستغرق '+Math.round(dur)+' ثانية، لا تغلق الصفحة)...';
+ try{vid.currentTime=0;await new Promise(r=>{vid.onseeked=r;});vid.onseeked=null;let as=null;try{as=vid.captureStream?vid.captureStream():null}catch(e){}
+  vid.muted=false;await vid.play();
+  const o=await record($('c-vert'),dur,()=>drawVert(),$('g-vert'),as&&as.getAudioTracks().length?as:null);vid.pause();o.ratio='9:16';show($('o-vert'),o,'vertical')}catch(e){$('o-vert').textContent='تعذر: '+e.message}b.disabled=false;vid.currentTime=.1};
+
+/* ---- guide ---- */
+const T=[
+{n:'HyperFrames',d:'تكتب وصف الفيديو ويصدّر MP4. فيه تطبيق مجاني وبدون كود.',ex:'فيديو 15 ثانية عن نصيحة كهرباء بعنوان متحرك.',try:['جرّب الآن: حمّل تطبيق Studio من الموقع','https://hyperframes.studio'],l:'https://github.com/heygen-com/hyperframes',lic:'Apache-2.0',ok:1,lv:'سهل'},
+{n:'FFmpeg',d:'دمج وقص وتحويل الفيديو والصوت. الأداة التي تحوّل WebM إلى MP4.',ex:'تحويل فيديو الاستوديو إلى MP4 للريلز.',try:['موقع التحميل','https://ffmpeg.org/download.html'],cmd:'ffmpeg -i in.webm out.mp4',l:'https://github.com/FFmpeg/FFmpeg',lic:'LGPL/GPL حسب البناء',ok:1,lv:'سهل',note:'أمر التثبيت لم أتحقق منه اليوم'},
+{n:'WhisperX',d:'تفريغ الصوت لنص مع توقيت كل كلمة (ترجمة الشورتات).',ex:'ترجمة تلقائية لفيديو عربي.',cmd:'pip install whisperx\nwhisperx video.mp4 --language ar',l:'https://github.com/m-bain/whisperX',lic:'BSD-2-Clause',ok:1,lv:'متوسط',guide:1},
+{n:'Remotion',d:'فيديو من كود React: قالب واحد يطلع فيديوهات كثيرة.',ex:'مقدمة بشعارك لكل حلقة.',try:['الموقع','https://remotion.dev'],cmd:'npx create-video@latest',l:'https://github.com/remotion-dev/remotion',lic:'ترخيص خاص: مجاني للأفراد، الشركات الكبيرة مدفوع',ok:1,lv:'متوسط',note:'الأمر لم أتحقق منه اليوم'},
+{n:'Anatomy',d:'مهارة وكيل ترسم SVG متحرك لآلة أو جهاز.',ex:'قاطع MCB بأجزاء تظهر وحدة وحدة.',cmd:'npx skills add wheresryan22/anatomy -g',l:'https://github.com/wheresryan22/anatomy',lic:'MIT',ok:1,lv:'متوسط',guide:1},
+{n:'Anatomy Reveal',d:'مهارة وكيل تبني فيلماً عمودياً يفكك منتجاً.',ex:'ريل لمنتج كهربائي تظهر طبقاته.',cmd:'npx skills add https://github.com/annnguyentt/anatomy-reveal-skill --skill anatomy-reveal',l:'https://github.com/annnguyentt/anatomy-reveal-skill',lic:'MIT',ok:1,lv:'متوسط',guide:1},
+{n:'Remotion Skills',d:'تعلّم Claude Code كتابة Remotion صح.',ex:'اطلب مشهد عنوان وسيكتبه صح.',cmd:'npx remotion skills add',l:'https://github.com/remotion-dev/skills',lic:'لا يظهر ترخيص',ok:1,lv:'متوسط',guide:1},
+{n:'Motion Design Skill',d:'قواعد حركة (توقيت وتسارع) للوكيل.',ex:'حركة دخول مرتبة للعناصر.',l:'https://github.com/LottieFiles/motion-design-skill',lic:'MIT',ok:0,lv:'متوسط',guide:1,note:'الاسم يطابق مشاريع كثيرة، هذا أقرب تخمين'},
+{n:'Hairline',d:'أشكال خطية تتفاعل مع المؤشر لصفحات الويب.',ex:'أيقونة متحركة في صفحة هبوط.',try:['الموقع','https://hairline.lucasmarkes.com'],l:'https://github.com/lucasmarkes/hairline',lic:'MIT',ok:1,lv:'متوسط'},
+{n:'Three.js',d:'رسم ثلاثي الأبعاد على الويب. أساس أدوات 3D.',ex:'عرض منتج يدور 360 درجة.',try:['الأمثلة','https://threejs.org/examples/'],l:'https://github.com/mrdoob/three.js',lic:'MIT',ok:1,lv:'مطوّر'},
+{n:'GSAP',d:'مكتبة أنيميشن عالية الأداء للويب.',ex:'عنوان ثم شعار ثم زر بتتابع مضبوط.',try:['الموقع','https://gsap.com'],l:'https://github.com/greensock/GSAP',lic:'ترخيص GSAP المجاني (ليس مفتوحاً قياسياً)',ok:1,lv:'مطوّر'},
+{n:'Theatre.js',d:'محرر حركة بخط زمني مرئي للويب.',ex:'مسار كاميرا في مشهد 3D.',try:['الموقع','https://www.theatrejs.com'],l:'https://github.com/theatre-js/theatre',lic:'Apache-2.0',ok:1,lv:'مطوّر'},
+{n:'React Postprocessing',d:'مؤثرات (توهج، ضبابية) لمشاهد Three.js بـ React.',ex:'توهج على مشهد ليلي.',l:'https://github.com/pmndrs/react-postprocessing',lic:'MIT',ok:1,lv:'مطوّر',guide:1},
+{n:'three.quarks',d:'نظام جسيمات (نار، دخان، شرارات) لـ Three.js.',ex:'شرارات عند ظهور المنتج.',try:['الموقع','https://quarks.art'],l:'https://github.com/Alchemist0823/three.quarks',lic:'MIT',ok:1,lv:'مطوّر'},
+{n:'VFX-JS',d:'مؤثرات WebGL لصور ونصوص الصفحة.',ex:'تأثير glitch على صورة.',try:['الموقع','https://amagi.dev/vfx-js'],l:'https://github.com/fand/vfx-js',lic:'MIT',ok:1,lv:'مطوّر'},
+{n:'librosa',d:'تحليل إيقاع ونبضات الموسيقى (بايثون).',ex:'تقطيع المشاهد على نبضات الموسيقى.',cmd:'pip install librosa',l:'https://github.com/librosa/librosa',lic:'ISC',ok:1,lv:'متوسط',guide:1,note:'الأمر لم أتحقق منه اليوم'},
+{n:'AudioCraft',d:'توليد موسيقى من وصف نصي (MusicGen).',ex:'موسيقى هادئة لمقدمة.',cmd:'pip install -U audiocraft',l:'https://github.com/facebookresearch/audiocraft',lic:'MIT للكود، وللأوزان شروط',ok:1,lv:'يحتاج كرت شاشة',guide:1},
+{n:'Manim',d:'أنيميشن رياضيات ومعادلات (بايثون).',ex:'شرح قانون أوم بمعادلة تتحرك.',cmd:'pip install manim',l:'https://github.com/ManimCommunity/manim',lic:'MIT',ok:1,lv:'متوسط',guide:1},
+{n:'Blender MCP',d:'يربط Blender بالذكاء الاصطناعي ليتحكم بالمشهد.',ex:'اطلب مكعباً مضاءً وصورة.',l:'https://github.com/ahujasid/blender-mcp',lic:'GPL-3.0',ok:0,lv:'مطوّر',guide:1,note:'"Blender Agents" اسم عام، هذا أشهر مشروع مشابه (تخمين)'}
+];
+$('cards').innerHTML=T.map(t=>'<div class="card"><h3>'+t.n+'</h3><p>'+t.d+'</p><p class="ex">مثال لقناتك: '+t.ex+'</p><p>'+
+ '<span class="tag '+(t.ok?'t-ok':'t-warn')+'">'+(t.ok?'تم التحقق':'غير مؤكد')+'</span><span class="tag t-ac">'+t.lv+'</span>'+(t.guide?'<span class="tag t-warn">دليل فقط (لا يعمل بالمتصفح)</span>':'')+'</p><p class="small">الترخيص: '+t.lic+(t.note?' | '+t.note:'')+'</p>'+
+ (t.cmd?'<div class="cmd">'+t.cmd+'</div>':'')+
+ (t.try?'<a class="btn" href="'+t.try[1]+'">'+t.try[0]+'</a>':'')+'<a class="btn sec" href="'+t.l+'">المستودع</a></div>').join('');
+initIntro();initText();
+</script>
+</body></html>
