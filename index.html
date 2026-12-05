@@ -183,8 +183,8 @@ function drawVert(){const c=$('c-vert'),x=c.getContext('2d'),W=c.width,H=c.heigh
 setSize($('c-vert'),'9:16');$('v-mode').onchange=drawVert;
 $('b-vert').onclick=async()=>{if(!vid)return;const b=$('b-vert');b.disabled=true;const dur=Math.min(vid.duration,+$('v-max').value||60);$('o-vert').textContent='جاري التحويل (يستغرق '+Math.round(dur)+' ثانية، لا تغلق الصفحة)...';
  try{vid.currentTime=0;await new Promise(r=>{vid.onseeked=r;});vid.onseeked=null;let as=null;try{as=vid.captureStream?vid.captureStream():null}catch(e){}
-  vid.muted=false;await vid.play();
-  const o=await record($('c-vert'),dur,()=>drawVert(),$('g-vert'),as&&as.getAudioTracks().length?as:null);vid.pause();o.ratio='9:16';show($('o-vert'),o,'vertical')}catch(e){$('o-vert').textContent='تعذر: '+e.message}b.disabled=false;vid.currentTime=.1};
+  vid.muted=false;let noAudio=false;try{await vid.play()}catch(e){vid.muted=true;noAudio=true;await vid.play()}
+  const o=await record($('c-vert'),dur,()=>drawVert(),$('g-vert'),as&&as.getAudioTracks().length?as:null);vid.pause();o.ratio='9:16';show($('o-vert'),o,'vertical');if(noAudio)$('o-vert').insertAdjacentHTML('beforeend','<p class="small">تنبيه: المتصفح منع الصوت، الفيديو بدون صوت.</p>')}catch(e){$('o-vert').textContent='تعذر: '+e.message}b.disabled=false;vid.currentTime=.1};
 
 /* ---- guide ---- */
 const T=[
